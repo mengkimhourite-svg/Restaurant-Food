@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <form id="formSubmit" method="post">
+        <h1>Form Info</h1>
+        <input type="text" id="title" placeholder="Title"><br>
+        <input type="number" id="price" placeholder="Price"><br>
+        <input type="number" id="qty" placeholder="Qty"><br>
+        <input type="file" id="image" accept="image/*"><br>
+        <img id="preview" style="display: none;" width="200"><br>
+        <button type="submit" class="btn btn-primary">Submit</button>
+        <button type="button" class="btn btn-secondary" onclick="clearForm()">Clear</button>
+    </form>
+
+    <table border="1" class="mt-3">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Title</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Image</th>
+                <th>Total</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="demo">
+            <tr>
+                <td colspan="7" style="text-align: center;">No data available</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        $(document).ready(function() {
+            // ======================= Preview Image ======================
+            $("#image").change(function() {
+                let file = this.files[0];
+                if (file) {
+                    $("#preview").attr('src', URL.createObjectURL(file)).css('display', 'block');
+                }
+            });
+
+            // ======================= Clear Form ======================
+            function clearForm() {
+                $("#formSubmit")[0].reset();
+                $("#preview").attr('src', '').css('display', 'none');
+            }
+
+            // ======================= Form Submit ======================
+            $("#formSubmit").submit(function(e) {
+                e.preventDefault();
+
+                let title = $("#title").val();
+                let price = parseFloat($("#price").val()) || 0;
+                let qty = parseInt($("#qty").val()) || 0;
+                let image = $("#image")[0].files[0];
+                let image_url = image ? URL.createObjectURL(image) : '';
+                let total = price * qty;
+
+                // Add row to table
+                let row = `
+                    <tr>
+                        <td>1</td>
+                        <td>${title}</td>
+                        <td>$${price.toFixed(2)}</td>
+                        <td>${qty}</td>
+                        <td><img src="${image_url}" width="50"></td>
+                        <td>$${total.toFixed(2)}</td>
+                        <td>
+                            <button class="btn btn-warning btn-sm">Edit</button>
+                            <button class="btn btn-danger btn-sm">Delete</button>
+                        </td>
+                    </tr>
+                `;
+
+                // If table is empty, replace content, else append
+                if ($("#demo tr").length === 1 && $("#demo tr td").attr('colspan')) {
+                    $("#demo").html(row);
+                } else {
+                    $("#demo").append(row);
+                }
+
+                // Clear form after submit
+                clearForm();
+            });
+
+            // ======================= Function Call ======================
+            clearForm();
+        });
+    </script>
+</body>
+</html>

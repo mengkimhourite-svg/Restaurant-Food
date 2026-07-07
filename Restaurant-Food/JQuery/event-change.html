@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Preview with jQuery</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <input type="file" id="image" accept="image/*"> <br>
+    <img id="preview" width="400">
+
+    <script>
+        $(document).ready(function() {
+            $("#image").change(function() {
+                $("#preview").attr('src', URL.createObjectURL(this.files[0]));
+            });
+        }); 
+    </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Example</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        .box{
+            width: 200px;
+            height: 200px;
+            background-color: blue;
+            padding: 50px;
+        }
+        .hide {
+            width: 70px;
+            height: 40px;
+            background-color: rgb(255, 0, 166);
+            
+        }
+        .show {
+            width: 70px;
+            height: 40px;
+            background-color: blueviolet;
+            
+        }
+        .toggle {
+            background-color: blanchedalmond;
+            width: 70px;
+            height: 40px;
+            color: blue;
+            
+        }
+    </style>
+</head>
+<body>
+    <div class="box"></div>
+    <br>
+    <button type="button" class="hide">Hide</button>
+    <button type="button" class="show">Show</button>
+    <button type="button" class="toggle">Toggle</button>
+
+    <script>
+        $(document).ready(function(){
+
+            $(".hide").click(function(){
+                $(".box").hide();
+            });
+
+            $(".show").click(function(){
+                $(".box").show();
+            });
+
+            $(".toggle").click(function(){
+                $(".box").toggle();
+            });
+
+        });
+    </script>
+
+</body>
+</html>
